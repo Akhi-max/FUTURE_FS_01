@@ -1,0 +1,221 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    background-color: #0D0D0D;
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: #0D0D0D;
+    color: #F5F0E8;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  ::selection {
+    background: #FF4D00;
+    color: #0D0D0D;
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #0D0D0D;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #FF4D00;
+    border-radius: 2px;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Syne', sans-serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: #FF4D00;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease;
+  mix-blend-mode: normal;
+}
+
+.cursor-follower {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(255, 77, 0, 0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: left 0.15s ease, top 0.15s ease, width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9990;
+  opacity: 0.4;
+}
+
+/* Gradient orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+
+/* Animated underline */
+.hover-line {
+  position: relative;
+}
+.hover-line::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: #FF4D00;
+  transition: width 0.3s ease;
+}
+.hover-line:hover::after {
+  width: 100%;
+}
+
+/* Section number style */
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: #FF4D00;
+  letter-spacing: 0.15em;
+}
+
+/* Skill bar */
+.skill-bar {
+  background: #1A1A1A;
+  border-radius: 2px;
+  overflow: hidden;
+  height: 2px;
+}
+
+.skill-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF4D00, #FF8C00);
+  border-radius: 2px;
+  transform-origin: left;
+}
+
+/* Card hover effect */
+.project-card {
+  position: relative;
+  border: 1px solid #222;
+  transition: border-color 0.3s ease;
+}
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,77,0,0.04) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+}
+.project-card:hover {
+  border-color: rgba(255, 77, 0, 0.3);
+}
+.project-card:hover::before {
+  opacity: 1;
+}
+
+/* Input focus */
+.form-input {
+  background: #141414;
+  border: 1px solid #222;
+  border-radius: 8px;
+  color: #F5F0E8;
+  font-family: 'DM Sans', sans-serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 0.95rem;
+  outline: none;
+}
+.form-input::placeholder {
+  color: #555;
+}
+.form-input:focus {
+  border-color: #FF4D00;
+  box-shadow: 0 0 0 3px rgba(255, 77, 0, 0.1);
+}
+
+/* Button */
+.btn-primary {
+  background: #FF4D00;
+  color: #0D0D0D;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  padding: 14px 32px;
+  font-size: 0.9rem;
+  border: none;
+  cursor: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+  text-transform: uppercase;
+}
+.btn-primary:hover {
+  background: #FF6A00;
+  transform: translateY(-1px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: #F5F0E8;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  border-radius: 6px;
+  padding: 13px 28px;
+  font-size: 0.9rem;
+  border: 1px solid #333;
+  cursor: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-outline:hover {
+  border-color: #FF4D00;
+  color: #FF4D00;
+}
